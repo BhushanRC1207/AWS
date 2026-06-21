@@ -1,0 +1,403 @@
+# Amazon Web Services (AWS):
+
+- Website Deployment
+- DNS, Custom Domain
+- Scaling
+- Global Deployment
+- CDN
+- Load Balancing
+- Firewall Rules
+- Networking, IPs, Ports, Subnets, IG, Routing
+- IAC
+- Manage Containers
+- Deploy full stack webapp
+- ETC
+- SSL/TLS Working
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+# What is Virtualization & Virtual Machine:
+- Virtualization is the process of creating a software-based (virtual) version of a physical resource rather than a physical one. Instead of relying on a single piece of hardware to do one specific job, virtualization uses software to divide that physical hardware so it can handle multiple jobs at the same time.
+
+- Virtualization is the process of creating multiple simulated environments or virtual machines from a single physical hardware system, enabling more efficient resource use.
+
+- In computing, this usually means taking one powerful physical computer (the "Host") and splitting its resources—like its processor (CPU), memory (RAM), and storage—so that multiple separate systems can use them simultaneously.
+
+- H/W (RAM, CPU, SDD) -> OS -> Applications
+- H/W -> OS -> Virtualization -> OS
+
+- A Virtual Machine (VM) is the "apartment" inside the warehouse. It is a tightly isolated software container that acts exactly like a real physical computer.
+
+- It has its own Operating System (OS): You can have one VM running Windows, another running Linux, and a third running macOS, all on the same physical server.
+
+- It has its own applications: Whatever you install on one VM does not affect the others.
+
+- It is isolated: If a VM crashes, gets a virus, or needs to reboot, it doesn't bring down the other VMs or the physical computer underneath it.
+
+# Hypervisor
+- It is a software that creates and runs virtual machines 
+- OS -> Hypervisor -> OS1/OS2/OS3
+
+# How it works?
+- Virtual box share hardware resources from host os
+- separate set of virtual CPU, RAM, storage
+- VMs are fully isolated, independent of hosted os
+
+# Benefits:
+- we don't need new resources to use different os
+- no risk of any issues with your primary os
+- testing any app on different os
+
+# Types of Hypervisor:
+- Type 1 (Bare Metal)
+- Type 2 (Hosted)
+
+# Type 1 (Bare Metal):
+- The hypervisor is installed directly onto the server's physical hardware, entirely replacing a traditional operating system. It interfaces directly with the CPU and memory.
+
+# Type 2 (Hosted):
+- The hypervisor runs as a standard software application on top of a conventional host operating system (like Windows, macOS, or Linux). It relies on the host OS to manage hardware drivers.
+
+# Use cases:
+- cheap
+- reduce workload, space and energy
+- easy backup using snapshot
+- easy recovery
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+# What is Cloud Computing
+- on-demand delivery of IT resources over the internet with pay-as-you-go pricing.
+- Access computing resources (like servers, storage, databases and software) over the internet, rather than owning and maintaining physical hardware.
+
+
+# Types of Cloud Computing:
+
+# IaaS: 
+- "I need the hardware; I'll build the rest."
+- With IaaS, the cloud provider gives you the foundational building blocks of computing: virtual machines, storage, and network infrastructure. You are essentially renting a blank server in their data center.
+
+# PaaS:
+- "I have the code; give me a place to run it."
+- PaaS provides a complete, ready-to-use framework and environment for developers to build, test, and deploy applications. It abstracts away the underlying infrastructure so developers can focus solely on writing code.
+
+# SaaS
+- "I just want to use the software."
+- SaaS is a complete, fully functional software application delivered over the internet, typically on a subscription basis. You log in through a web browser or app and start using it immediately.
+
+
+# Different Types of Cloud Deployment:
+
+# Public
+- A shared cloud environment where multiple users can access services over the internet, like AWS or Azure
+
+# Private
+- A dedicated cloud environment for one organization, offering more control and privacy
+
+# Hybrid
+- A mix of public and private clouds, allowing data and applications to move between them for flexibility
+
+
+# Features commonly offered by cloud providers:
+- compute services
+- storage services
+- database services
+- networking services
+- container services
+- serverless computing
+- machine learning services
+- identity and access management (IAM) 
+- monitoring and logging
+- content delivery network (CDN)
+- backup and disaster recovery
+- security and compliance tools
+- virtual private cloud (VPC)
+- data analytics services
+- api management
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+# What is AWS
+- AWS (Amazon Web Services) is the world’s most comprehensive and broadly adopted cloud computing platform. Created and managed by Amazon, it is the underlying infrastructure that powers a massive portion of the internet—from start-ups like Netflix and Airbnb to massive enterprises and government agencies.
+
+- aws.amazon.com
+- amazon infrastructure
+
+- scalability, Global reach, reliability, security
+- EC2 for scalable compute capacity, S3 for highly reliable storage, RDS for managed databases, lambda for serverless computing, Cloudfront for content delivery.
+
+- 39 launched regions, 123 availability zones, 750+ Cloudfront pops
+
+# Working with AWS Services
+    - AWS Setup Lab
+    - AWS Services like EC2, S3, RDS, VPC, Route53 and so on.
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+# AWS IAM (Identity & Access Management):
+- IAM is a service that helps you securely control access to AWS resources.
+- It allows you to manage users, roles and permissions to define who can access what within your AWS environment.
+- Free Service: IAM is offered at no additional cost
+- Global service
+- Root account created by default, should not be used or shared
+
+1. Create Users:- we can create individual user accounts for people who need access to AWS resources.
+2. Assign Permissions:- We can assign specific permissions to users, groups or roles to control what actions they can perform on AWS services.
+3. Create Groups:- We can group users together and assign permissions to the group, making management easier for multiple users.
+4. Create Roles:- we can create roles to assign temporary permissions to AWS services or users, especially useful for securely managing permissions across different AWS resource.
+5. Define Policies:- we can create and attach Custom Policies to define finegrained permissions for controlling access to AWS resource.
+6. Manage Federated Access:- IAM allows integrating with external identity providers for centralized management of user access across aws.
+
+# MFA (Multi Factor Authentication):-
+- MFA is an extra layer of security that requires users to provide two or more forms of verification, like a password and a code from their phone, to access their accounts.
+
+# Ways of Accessing AWS:-
+- The AWS Management Console provides a graphical, web-based approach.
+- The AWS CLI provides a command-line, scripting approach.
+- AWS SDKs and APIs offer programmatic, code-based access, allowing users to integrate AWS directly into their applications.
+
+# AWS command:
+- aws
+- aws --version
+- aws help
+- aws iam list-users
+- aws configure
+
+# NOTE:
+- Avoid using root account except of account Setup
+- Add user to a group and assign permission to group
+- Use password policy or MFA
+- Use Access key for CLI
+- Never share Access keys or password
+- Audit permission using IAM credential report
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+# AWS EC2 (Amazon Elastic Compute Cloud)
+- AWS EC2 is a cloud service that provides resizable virtual servers, called instances, which we can use to run applications.
+
+# EC2 Configuration Details:
+- Instance type: select the hardware capacity
+- AMI (Amazon Machine Image): choose operating system and software
+- Storage: Configure the type and size of storage
+- Security groups: set up Firewall rules to control inbound/outbound traffic
+- Key pair: create or use an existing key pair for SSH access
+- Network setting: configure VPC, subnet, and assign public or private IP address
+- IAM Role: Attach an IAM Role for permission to access other AWS resource
+- User data: Add scripts to be executed when the instance starts
+- Elastic IP: Optionally associate a static IP address for consistent public access
+
+# Important points about securely groups:
+- Region specific
+- Only "Allow" rule (but no deny rule)
+- All inbound traffic blocked and outbound allowed by default
+- We define rules for specific
+    - protocols (like http, https, ssh)
+    - port numbers (like port 80 for http, port 22 for ssh)
+    - ip addresses or ranges (e.g. allow traffic only from a specific ip or range of ip)
+- If you allow incoming traffic on a specific port, the outgoing response traffic is automatically allowed without an explicit outbound rule.
+
+# Some Ports we should aware of:
+- HTTP(80): unencrypted web traffic
+- HTTPS(443): encrypted web traffic(SSL/TLS)
+- SSH(22): secure remote access to servers(linux/unix)
+- FTP(21): file transfer protocols
+- SFTP(24): secure file transfer protocol
+- SMTP(25): simple mail transfer protocol
+- RDP(3389): remote desktop protocol (remote Windows access)
+- MySQL(3306): MySQL database connection
+- PostgreSQL(5432): PostgreSQL database connection
+- DNS(53): Domain name system (convert domain names to IP address)
+
+# Security Groups:
+- Network firewall rules that control inbound and outbound traffic for instances.
+
+## Accessing our EC2 Instance:
+# How to SSH into EC2 instance?
+- SSH allow you to control/access a remote machine.
+
+Method-1:
+select instance -> connect -> EC2 instance connect -> click on connect
+
+cd /var/www/html/
+ls
+sudo vi index.html
+:wq
+cat index.html
+free
+df -h
+
+# SSH EC2 from Windows:
+Method-2:
+select instance -> connect -> SSH Client -> open SSH client like putty 
+
+## EC2 Instance Types:
+- General Purpose
+- Compute Optimized
+- Memory Optimized
+- Accelerated Computing
+- Storage Optimized
+- HPC Optimized
+
+# Instance use:
+- small website or blog (t3.micro or t3.small)
+- e-commerce application (m5.large or m5.xlarge)
+- real time video rendering and streaming (g5.12xlarge or g5.24xlarge)
+- In-memory database for real time analytics (r6g.16xlarge or x2idn.32xlarge)
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+# AWS EBS Service (Elastic Block Store):
+- AWS EBS is a cloud-based storage service that provides durable, high-performance block storage for use with Amazon EC2 instances.
+- It works like a virtual hard drive, allowing you to store and access data even when your EC2 instances are stopped or terminated.
+
+# Important points about EBS:
+- Region and Availability Zone specific
+- Build in Redundancy: EBS volumes are automatically replicated within the same availability zone to prevent data loss due to hardware failures.
+- Different volume types: gp2/3, io1/2, st1, sc1
+- Allow encryption & snapshot for backup
+- Scalable (volume can be resizable)
+    - No data loss will occur during resizing
+    - No need to restart the EC2 instance during the process
+    
+# Volume Termination on Delete:
+- As delete instance, volume also delete
+
+# Create and Attach EBS to EC2:
+1. click on instance id -> connect -> EC2 instance connect -> connect
+
+2. terminal command
+- lsblk
+
+3. create new volume
+
+4. select volume -> Actions -> Attach Volume -> Select instance & device name -> click on Attach Volume
+
+# Modify EBS volume size:
+1. EBS -> Volumes -> select volume -> Actions -> Modify volume -> click on Modify
+
+# Detach and Delete EBS:
+1. EBS -> Volumes -> select volume -> Actions -> Detach Volume -> click on Detach
+2. EBS -> Volumes -> select volume -> Actions -> Delete Volume -> delete
+
+# Snapshot of EBS:
+- Backup of EBS Volume
+- if we want to copy our data to new AZ or new region
+
+1. click on instance id -> connect -> EC2 instance connect -> connect
+
+2. terminal command
+- ls
+- pwd
+- mkdir folder-name
+- cd folder-name
+- touch file-name
+- echo Hello> file-name
+- cat file-name
+
+3. EBS -> Volumes -> select volume -> Actions -> create snapshot -> create snapshot
+4. EBS -> Snapshots -> select snapshot -> Actions -> create volume from snapshot
+5. Instances -> Lauch instances -> network setting -> edit -> subnet -> change the zone -> lauch instance
+6. EBS -> Volumes -> select available volume -> Actions -> Attach volume -> select instance and devicce name -> Attach volume
+
+7. click on new instance id -> connect -> EC2 instance connect -> connect
+- sudo file -s /dev/nvme1n1p1
+- sudo mkdir /mnt/backup
+- sudo mount -o nouuid /dev/nvme1n1p1 /mnt/backup
+- df -h
+- cd /mnt/backup
+- cd home/ec2-user/
+- cd folder-name
+- cat file-name
+
+# Unmount EBS:
+- sudo umount /mnt/backup or sudo umount -l /mnt/backup
+- EBS -> Volumes -> select volume -> Actions -> Detach Volume -> click on Detach
+- EBS -> Volumes -> select volume -> Actions -> Delete Volume -> delete
+- delete instance
+
+# EBS Snapshot (Copy to Other Region):
+- EBS -> Snapshots -> select snapshot -> Actions -> Copy Snapshot -> choose destination region -> click on copy snapshot
+
+# EBS Encryption:
+# EBS Lifecycle Manager:
+# Snapshot into Recycle Bin:
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+# Amazon Machine Image (AMI):
+- An Amazon Machine Image is a pre-configured template that provides the necessary information to launch an EC2 instance in AWS.
+- It includes
+    - Operating system
+    - Application server
+    - Pre-installed software and configurations
+
+- With an AMI, we can lauch new EC2 instances with a consistent, predefined configurations.
+- We can also create custom AMIs to include specific software or setting, allowing for quick replication of environments.
+
+# Types of AMI:
+
+- Public AMI: Available to all AWS users. useful for basic use cases like popular operating systems.
+- Private AMI: Created by a user and only available within that account or shared with specific accounts.
+- Paid AMI: Provided by third parties through AWS marketplace, offering software like databases, web servers or pre-configured environments.
+
+# How to create an Image:
+- select instance -> Actions -> Image and Templates -> Create Image
+
+# How to Lauch Instance from Image:
+- Images -> AMIs -> select image -> click on lauch instance from AMI -> configurations details -> lauch instance
+
+# Create Lauch Template:
+- select instance -> Actions -> Image and Templates -> create template from instance -> configure details -> create lauch template
+
+# How to lauch instance from template:
+- Instance -> Lauch Templates -> select lauch template -> Actions -> Lauch instance from template -> 
+
+# Lauch Template:
+- Create a reusable blueprint for lauching instances
+- contains configuration settings (e.g. AMI, instance type, security groups)
+- used repeatedly to lauch new instances in a consistent way
+- Auto scaling, spot instance, standardizing instance setting
+- can have multiple versions for different configurations
+
+# Image:
+- Create a custom AMI snapshot of an instance
+- capture os, application, configuration and data
+- used to create new instances that replicate the captured image
+- backup, replication, migrating instance to another region
+- Typically, an AMI is a point-in-time capture of an instance
+
+# Summary:
+- Yes, all installed applications, configuration settings, environment variables, network configurations, DNS settings, users and firewall settings will be included in the AMI.
+- An AMI is essentially a complete snapshot of the instance at the point in time you created the image, allowig you to replicate the exact state of that server, including all software, configuration, and operating system-level changes.
+- When we create an EC2 instance from this AMI, it will boot up as if it were an exact clone of the original, with all installed software and settings intact.
+
+# EC2 Image Builder:
+- Automate VM or Image Creation (creation, testing, Deployment of AMIs).
+- can be configured to run at regular intervals.
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+# AWS ELB:
+- ELB: Elastic Load Balancing
+- ASG: Auto Scaling Groups
+
+# Scalability:
+- Scalability means the ability to grow your system resources when your application or website gets more traffic or more users.
+
+# Types of Scalability:
+    # Vertical Scalability (Scaling UP):
+    - Vertical scalability means adding more power(CPU, RAM) to existing server.
+
+    # Horizontal Scalability (Scaling OUT):
+    - Horizontal Scalability means adding more instances (server) to distribute the load.
+
+# High Availability:
+- High Availability (HA) means keeping service up and running with minimal downtime, so it is always accessible to users.(E.g. running resources in multiple AZs)
+
+# Elasticity:
+- Elasticity means the ability to automatically adjust resources as the demand changes - adding more when needed and removing when it is no longer necessary.(E.g. ASG)
+
+# Load Balancing:
+
+
